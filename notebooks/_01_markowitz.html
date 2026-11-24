@@ -28,9 +28,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
 
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
-    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6a344f13" />
@@ -561,14 +561,14 @@ file <code class="docutils literal notranslate"><span class="pre">pull_crsp.py</
 produced the extract we load below.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">inspect</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">mean_variance</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">pull_crsp</span>
+<span class="kn">import</span> <span class="nn">mean_variance</span>
+<span class="kn">import</span> <span class="nn">pull_crsp</span>
 </pre></div>
 </div>
 </div>
@@ -855,7 +855,7 @@ one-month Treasury bill rate.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/5ac30a644ee2b42c4b4403a85f749961e032706db08d9e4cacfc78abe4727179.png" src="../_images/5ac30a644ee2b42c4b4403a85f749961e032706db08d9e4cacfc78abe4727179.png" />
+<img alt="../_images/6b18a792707f0cab2fd8cc105876a446b65371ebdc3075572cb8e55a3908fb56.png" src="../_images/6b18a792707f0cab2fd8cc105876a446b65371ebdc3075572cb8e55a3908fb56.png" />
 </div>
 </div>
 </section>
@@ -902,9 +902,21 @@ mix of the two assets has less risk than the weighted average of their risks.</p
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b5a647b9eef8dc90df111c0a67636073fa051120e67914278713e8209c867d6d.png" src="../_images/b5a647b9eef8dc90df111c0a67636073fa051120e67914278713e8209c867d6d.png" />
+<img alt="../_images/05bf229925ea82ab3496b686cf7a1dc77b42b4db5eb142ffae6f6ff86967dc0e.png" src="../_images/05bf229925ea82ab3496b686cf7a1dc77b42b4db5eb142ffae6f6ff86967dc0e.png" />
 </div>
 </div>
+<p>Reading the figure:</p>
+<ul class="simple">
+<li><p>The expected return is a straight line, and it is the same line whatever
+the correlation. Correlation enters only the risk.</p></li>
+<li><p>The dashed line is the weighted average of the two volatilities. It is the
+portfolio’s volatility if the correlation were 1.</p></li>
+<li><p>The solid curve lies below the dashed line everywhere between the two ends.
+That gap is diversification, and the lower the correlation, the larger it
+is.</p></li>
+<li><p>The solid curve dips below the volatility of either stock alone, so some
+mixes of the two are less risky than either one.</p></li>
+</ul>
 </section>
 <section id="the-mean-variance-problem">
 <h2>The mean-variance problem<a class="headerlink" href="#the-mean-variance-problem" title="Link to this heading">#</a></h2>
@@ -1071,7 +1083,7 @@ appendix notebook, <code class="docutils literal notranslate"><span class="pre">
 <span class="n">frontier_vol</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_variance</span><span class="o">.</span><span class="n">frontier_variance</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">Sigma</span><span class="p">,</span> <span class="n">targets</span><span class="p">))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">annualized_mean_and_vol</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">annualized_mean_and_vol</span><span class="p">(</span><span class="n">weights</span><span class="p">):</span>
     <span class="k">return</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">weights</span> <span class="o">@</span> <span class="n">mu</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span> <span class="o">*</span> <span class="n">weights</span> <span class="o">@</span> <span class="n">Sigma</span> <span class="o">@</span> <span class="n">weights</span><span class="p">)</span>
 
 
@@ -1102,7 +1114,7 @@ appendix notebook, <code class="docutils literal notranslate"><span class="pre">
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/c16e37c63597c7bf66c654ab55e7dda2ebcb1383e75ab0f1d9ec4eae203aece0.png" src="../_images/c16e37c63597c7bf66c654ab55e7dda2ebcb1383e75ab0f1d9ec4eae203aece0.png" />
+<img alt="../_images/c3b48b905d5c084e1db7d8d98bbb3daf8394f36b9a246fa2e1c22c5626b76f65.png" src="../_images/c3b48b905d5c084e1db7d8d98bbb3daf8394f36b9a246fa2e1c22c5626b76f65.png" />
 </div>
 </div>
 </section>
@@ -1206,9 +1218,19 @@ asset, or a lower one than the single worst.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/161dfc8f5b0fcd8c7e3ff5336c560cdf0701660e97d87a9e59471bb6c068fa38.png" src="../_images/161dfc8f5b0fcd8c7e3ff5336c560cdf0701660e97d87a9e59471bb6c068fa38.png" />
+<img alt="../_images/1ab4b1d19d7b50d8f4c1ae9935743a9c9d9260a8ecfcbc17797aee977b9376ed.png" src="../_images/1ab4b1d19d7b50d8f4c1ae9935743a9c9d9260a8ecfcbc17797aee977b9376ed.png" />
 </div>
 </div>
+<p>Reading the figure:</p>
+<ul class="simple">
+<li><p>The no-short frontier lies inside the other one. Adding a constraint can
+never lower the variance needed to reach a given expected return.</p></li>
+<li><p>The no-short frontier ends at the stocks with the highest and the lowest
+expected return. The frontier with shorts keeps going, by shorting the
+low-return stocks to buy more of the high-return ones.</p></li>
+<li><p>The frontier with shorts comes from the formula. The no-short frontier
+comes from a numerical solver, run once for each target expected return.</p></li>
+</ul>
 <p>The composition of the no-short frontier shows the segments directly. Moving
 up the frontier toward higher expected returns, assets drop out one at a time
 until only the highest-mean stock is left.</p>
@@ -1231,7 +1253,7 @@ until only the highest-mean stock is left.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/924130f24d9991e8ae7e3a12f8790176871d2e6cb0ae796ccda48e795645b7db.png" src="../_images/924130f24d9991e8ae7e3a12f8790176871d2e6cb0ae796ccda48e795645b7db.png" />
+<img alt="../_images/2e327803383de51f7afee2d41117c0e1acaefc49aeeaf7fe0d341bb8c193bc62.png" src="../_images/2e327803383de51f7afee2d41117c0e1acaefc49aeeaf7fe0d341bb8c193bc62.png" />
 </div>
 </div>
 </section>
@@ -1246,12 +1268,12 @@ Michaud (1989) called mean-variance optimization an “error maximizer.”</p>
 again on the second half.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tangency_weights</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span> <span class="n">rf</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">tangency_weights</span><span class="p">(</span><span class="n">returns</span><span class="p">,</span> <span class="n">rf</span><span class="p">):</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">cov</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">returns</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">rf</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">gmv_weights</span><span class="p">(</span><span class="n">returns</span><span class="p">):</span>
+<span class="k">def</span> <span class="nf">gmv_weights</span><span class="p">(</span><span class="n">returns</span><span class="p">):</span>
     <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">cov</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">returns</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
     <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
 
@@ -1271,7 +1293,7 @@ again on the second half.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/ab380f23d20cce0e982d6b96fec2b82e7b18b4a5425ae0e9c1b761d1882cc6c0.png" src="../_images/ab380f23d20cce0e982d6b96fec2b82e7b18b4a5425ae0e9c1b761d1882cc6c0.png" />
+<img alt="../_images/ee49bb7ef1e05e46fccc0338709359f9855f6e2f286ae40bbaa6cda5dc1c1182.png" src="../_images/ee49bb7ef1e05e46fccc0338709359f9855f6e2f286ae40bbaa6cda5dc1c1182.png" />
 </div>
 </div>
 <p>The tangency weights change sign from one half of the sample to the other.
