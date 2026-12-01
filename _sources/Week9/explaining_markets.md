@@ -188,10 +188,18 @@ $$
 $$
 
 A constant $p_i$ adds nothing, so $\Delta R^2 = 0$. A random $p_i$ adds
-about $1/N$ by chance. Shifting or rescaling all the $p_i$ changes nothing,
-and predicting the surprise earns nothing, since $v_i$ is already in both
-regressions. To score, $p_i$ has to explain some of the variation in $u_i$
-that $v_i$ does not.
+about $1/N$ by chance. Predicting the surprise earns nothing, since $v_i$ is
+already in both regressions. To score, $p_i$ has to explain some of the
+variation in $u_i$ that $v_i$ does not.
+
+The reactions are ranked, but the predictions are not: $p_i$ enters the
+regression as a number. Adding the same amount to every $p_i$, or
+multiplying every $p_i$ by the same nonzero number, leaves the score
+unchanged. Other changes generally move it, even ones that keep the order:
+submitting $p_i^3$ in place of $p_i$ keeps every announcement in its place
+but changes the gaps between them, and so the fit. Since $u_i$ is spread
+evenly from 0 to 1, the best prediction is your best guess of the rank
+$u_i$ itself, spaced like a rank.
 
 ## Our entry
 

@@ -712,9 +712,12 @@ return. The histogram clips it at ±20%.</p>
 </div>
 </div>
 <p><strong>Takeaway.</strong> Most reactions are a few percent, and a few are enormous.
-Because the competition scores ranks, not returns, one enormous reaction
-counts no more than any other: a prediction only needs to put the
-announcements in the right order.</p>
+Because the competition ranks the reactions, one enormous reaction counts
+no more than the largest ordinary one. The predictions are not ranked:
+they enter a regression as numbers, so their spacing matters as well as
+their order. Adding the same amount to every prediction, or multiplying
+every prediction by the same nonzero number, leaves the score unchanged;
+other changes generally move it.</p>
 </section>
 <section id="the-score-and-the-floor-to-beat">
 <h2>The score, and the floor to beat<a class="headerlink" href="#the-score-and-the-floor-to-beat" title="Link to this heading">#</a></h2>
@@ -765,13 +768,13 @@ organizers’ (<code class="docutils literal notranslate"><span class="pre">src/
 <div class="cell_output docutils container">
 <div class="output text_html"><style type="text/css">
 </style>
-<table id="T_fd115">
+<table id="T_4a306">
   <thead>
     <tr>
       <th class="blank level0" >&nbsp;</th>
-      <th id="T_fd115_level0_col0" class="col_heading level0 col0" >announcements</th>
-      <th id="T_fd115_level0_col1" class="col_heading level0 col1" >R² of the surprise alone</th>
-      <th id="T_fd115_level0_col2" class="col_heading level0 col2" >ΔR² of a random number</th>
+      <th id="T_4a306_level0_col0" class="col_heading level0 col0" >announcements</th>
+      <th id="T_4a306_level0_col1" class="col_heading level0 col1" >R² of the surprise alone</th>
+      <th id="T_4a306_level0_col2" class="col_heading level0 col2" >ΔR² of a random number</th>
     </tr>
     <tr>
       <th class="index_name level0" >quarter</th>
@@ -782,52 +785,52 @@ organizers’ (<code class="docutils literal notranslate"><span class="pre">src/
   </thead>
   <tbody>
     <tr>
-      <th id="T_fd115_level0_row0" class="row_heading level0 row0" >2024Q4</th>
-      <td id="T_fd115_row0_col0" class="data row0 col0" >3,670</td>
-      <td id="T_fd115_row0_col1" class="data row0 col1" >0.062</td>
-      <td id="T_fd115_row0_col2" class="data row0 col2" >0.0014</td>
+      <th id="T_4a306_level0_row0" class="row_heading level0 row0" >2024Q4</th>
+      <td id="T_4a306_row0_col0" class="data row0 col0" >3,670</td>
+      <td id="T_4a306_row0_col1" class="data row0 col1" >0.062</td>
+      <td id="T_4a306_row0_col2" class="data row0 col2" >0.0014</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row1" class="row_heading level0 row1" >2025Q1</th>
-      <td id="T_fd115_row1_col0" class="data row1 col0" >3,500</td>
-      <td id="T_fd115_row1_col1" class="data row1 col1" >0.046</td>
-      <td id="T_fd115_row1_col2" class="data row1 col2" >0.0001</td>
+      <th id="T_4a306_level0_row1" class="row_heading level0 row1" >2025Q1</th>
+      <td id="T_4a306_row1_col0" class="data row1 col0" >3,500</td>
+      <td id="T_4a306_row1_col1" class="data row1 col1" >0.046</td>
+      <td id="T_4a306_row1_col2" class="data row1 col2" >0.0001</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row2" class="row_heading level0 row2" >2025Q2</th>
-      <td id="T_fd115_row2_col0" class="data row2 col0" >3,688</td>
-      <td id="T_fd115_row2_col1" class="data row2 col1" >0.083</td>
-      <td id="T_fd115_row2_col2" class="data row2 col2" >0.0002</td>
+      <th id="T_4a306_level0_row2" class="row_heading level0 row2" >2025Q2</th>
+      <td id="T_4a306_row2_col0" class="data row2 col0" >3,688</td>
+      <td id="T_4a306_row2_col1" class="data row2 col1" >0.083</td>
+      <td id="T_4a306_row2_col2" class="data row2 col2" >0.0002</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row3" class="row_heading level0 row3" >2025Q3</th>
-      <td id="T_fd115_row3_col0" class="data row3 col0" >3,550</td>
-      <td id="T_fd115_row3_col1" class="data row3 col1" >0.069</td>
-      <td id="T_fd115_row3_col2" class="data row3 col2" >0.0003</td>
+      <th id="T_4a306_level0_row3" class="row_heading level0 row3" >2025Q3</th>
+      <td id="T_4a306_row3_col0" class="data row3 col0" >3,550</td>
+      <td id="T_4a306_row3_col1" class="data row3 col1" >0.069</td>
+      <td id="T_4a306_row3_col2" class="data row3 col2" >0.0003</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row4" class="row_heading level0 row4" >2025Q4</th>
-      <td id="T_fd115_row4_col0" class="data row4 col0" >3,550</td>
-      <td id="T_fd115_row4_col1" class="data row4 col1" >0.052</td>
-      <td id="T_fd115_row4_col2" class="data row4 col2" >0.0001</td>
+      <th id="T_4a306_level0_row4" class="row_heading level0 row4" >2025Q4</th>
+      <td id="T_4a306_row4_col0" class="data row4 col0" >3,550</td>
+      <td id="T_4a306_row4_col1" class="data row4 col1" >0.052</td>
+      <td id="T_4a306_row4_col2" class="data row4 col2" >0.0001</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row5" class="row_heading level0 row5" >2026Q1</th>
-      <td id="T_fd115_row5_col0" class="data row5 col0" >3,378</td>
-      <td id="T_fd115_row5_col1" class="data row5 col1" >0.053</td>
-      <td id="T_fd115_row5_col2" class="data row5 col2" >0.0000</td>
+      <th id="T_4a306_level0_row5" class="row_heading level0 row5" >2026Q1</th>
+      <td id="T_4a306_row5_col0" class="data row5 col0" >3,378</td>
+      <td id="T_4a306_row5_col1" class="data row5 col1" >0.053</td>
+      <td id="T_4a306_row5_col2" class="data row5 col2" >0.0000</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row6" class="row_heading level0 row6" >2026Q2</th>
-      <td id="T_fd115_row6_col0" class="data row6 col0" >3,496</td>
-      <td id="T_fd115_row6_col1" class="data row6 col1" >0.071</td>
-      <td id="T_fd115_row6_col2" class="data row6 col2" >0.0013</td>
+      <th id="T_4a306_level0_row6" class="row_heading level0 row6" >2026Q2</th>
+      <td id="T_4a306_row6_col0" class="data row6 col0" >3,496</td>
+      <td id="T_4a306_row6_col1" class="data row6 col1" >0.071</td>
+      <td id="T_4a306_row6_col2" class="data row6 col2" >0.0013</td>
     </tr>
     <tr>
-      <th id="T_fd115_level0_row7" class="row_heading level0 row7" >2026Q3</th>
-      <td id="T_fd115_row7_col0" class="data row7 col0" >3,114</td>
-      <td id="T_fd115_row7_col1" class="data row7 col1" >0.071</td>
-      <td id="T_fd115_row7_col2" class="data row7 col2" >0.0002</td>
+      <th id="T_4a306_level0_row7" class="row_heading level0 row7" >2026Q3</th>
+      <td id="T_4a306_row7_col0" class="data row7 col0" >3,114</td>
+      <td id="T_4a306_row7_col1" class="data row7 col1" >0.071</td>
+      <td id="T_4a306_row7_col2" class="data row7 col2" >0.0002</td>
     </tr>
   </tbody>
 </table>

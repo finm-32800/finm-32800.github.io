@@ -726,10 +726,17 @@ u_i = a' + b'\, v_i + c\, p_i + \varepsilon'_i,
 \Delta R^2 = R^2_{\text{with } p} - R^2_{\text{without } p} \;\ge\; 0.
 \]</div>
 <p>A constant <span class="math notranslate nohighlight">\(p_i\)</span> adds nothing, so <span class="math notranslate nohighlight">\(\Delta R^2 = 0\)</span>. A random <span class="math notranslate nohighlight">\(p_i\)</span> adds
-about <span class="math notranslate nohighlight">\(1/N\)</span> by chance. Shifting or rescaling all the <span class="math notranslate nohighlight">\(p_i\)</span> changes nothing,
-and predicting the surprise earns nothing, since <span class="math notranslate nohighlight">\(v_i\)</span> is already in both
-regressions. To score, <span class="math notranslate nohighlight">\(p_i\)</span> has to explain some of the variation in <span class="math notranslate nohighlight">\(u_i\)</span>
-that <span class="math notranslate nohighlight">\(v_i\)</span> does not.</p>
+about <span class="math notranslate nohighlight">\(1/N\)</span> by chance. Predicting the surprise earns nothing, since <span class="math notranslate nohighlight">\(v_i\)</span> is
+already in both regressions. To score, <span class="math notranslate nohighlight">\(p_i\)</span> has to explain some of the
+variation in <span class="math notranslate nohighlight">\(u_i\)</span> that <span class="math notranslate nohighlight">\(v_i\)</span> does not.</p>
+<p>The reactions are ranked, but the predictions are not: <span class="math notranslate nohighlight">\(p_i\)</span> enters the
+regression as a number. Adding the same amount to every <span class="math notranslate nohighlight">\(p_i\)</span>, or
+multiplying every <span class="math notranslate nohighlight">\(p_i\)</span> by the same nonzero number, leaves the score
+unchanged. Other changes generally move it, even ones that keep the order:
+submitting <span class="math notranslate nohighlight">\(p_i^3\)</span> in place of <span class="math notranslate nohighlight">\(p_i\)</span> keeps every announcement in its place
+but changes the gaps between them, and so the fit. Since <span class="math notranslate nohighlight">\(u_i\)</span> is spread
+evenly from 0 to 1, the best prediction is your best guess of the rank
+<span class="math notranslate nohighlight">\(u_i\)</span> itself, spaced like a rank.</p>
 </section>
 </section>
 <section id="our-entry">
