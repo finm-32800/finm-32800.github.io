@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>What a prediction may use</title>
+  <desc>A time line for one event. Everything before the knowledge cutoff, the last close before the announcement, may be used; nothing after it. A price feature is taken as of five trading days before the cutoff, the publication lag of the live price source. The previous announcement's surprise may be used only once I/B/E/S would have published it, about sixty days later. The announcement comes after the cutoff, and the scored return is the effective day's.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #1b1f24; }
+      .sub { font-size: 14px; fill: #5b6470; }
+      .lbl { font-size: 13px; font-weight: 700; fill: #1b1f24; }
+      .txt { font-size: 12px; fill: #4b5563; }
+      .zone { font-size: 13px; font-weight: 700; }
+      .tick { stroke: #374151; stroke-width: 2; }
+      .lag { stroke: #d9912b; stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="430" fill="#ffffff"/>
+  <text x="40" y="40" class="title">What a prediction may use</text>
+  <text x="40" y="63" class="sub">One event, three months of calendar time</text>
+
+  <!-- Zones -->
+  <rect x="60" y="180" width="840" height="100" fill="#eaf6ef"/>
+  <rect x="900" y="180" width="250" height="100" fill="#fdecec"/>
+  <text x="80" y="204" class="zone" fill="#2e8b57">May be used: public before the cutoff</text>
+  <text x="1135" y="204" text-anchor="end" class="zone" fill="#b42318">May not be used</text>
+
+  <!-- Axis -->
+  <line x1="60" y1="240" x2="1160" y2="240" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Previous announcement -->
+  <line x1="150" y1="228" x2="150" y2="252" class="tick"/>
+  <text x="150" y="300" text-anchor="middle" class="lbl">Previous announcement</text>
+  <text x="150" y="318" text-anchor="middle" class="txt">its reaction is a price:</text>
+  <text x="150" y="334" text-anchor="middle" class="txt">usable within days</text>
+
+  <!-- I/B/E/S publishes -->
+  <line x1="430" y1="228" x2="430" y2="252" class="tick"/>
+  <text x="430" y="300" text-anchor="middle" class="lbl">I/B/E/S shows its surprise</text>
+  <text x="430" y="318" text-anchor="middle" class="txt">about 60 days later</text>
+  <path d="M150,150 V 140 H 430 V 150" class="lag"/>
+  <text x="290" y="130" text-anchor="middle" class="txt" fill="#8a5a12">publication lag of I/B/E/S</text>
+
+  <!-- As-of day -->
+  <line x1="770" y1="228" x2="770" y2="252" class="tick"/>
+  <text x="770" y="300" text-anchor="middle" class="lbl">As-of day</text>
+  <text x="770" y="318" text-anchor="middle" class="txt">the last price the</text>
+  <text x="770" y="334" text-anchor="middle" class="txt">server will have</text>
+  <path d="M770,150 V 140 H 900 V 150" class="lag"/>
+  <text x="835" y="114" text-anchor="middle" class="txt" fill="#8a5a12">publication lag of</text>
+  <text x="835" y="130" text-anchor="middle" class="txt" fill="#8a5a12">prices: 5 trading days</text>
+
+  <!-- Cutoff -->
+  <line x1="900" y1="160" x2="900" y2="290" stroke="#b42318" stroke-width="2.5"/>
+  <text x="900" y="372" text-anchor="middle" class="lbl" fill="#b42318">Knowledge cutoff</text>
+  <text x="900" y="390" text-anchor="middle" class="txt">16:00, the last close</text>
+  <text x="900" y="406" text-anchor="middle" class="txt">before the announcement</text>
+
+  <!-- Announcement -->
+  <line x1="975" y1="228" x2="975" y2="252" class="tick"/>
+  <text x="1012" y="300" text-anchor="middle" class="lbl">Announcement</text>
+  <text x="1012" y="318" text-anchor="middle" class="txt">(after the close)</text>
+
+  <!-- Effective day -->
+  <line x1="1085" y1="228" x2="1085" y2="252" class="tick"/>
+  <text x="1085" y="356" text-anchor="middle" class="lbl">Effective day</text>
+  <text x="1085" y="374" text-anchor="middle" class="txt">its return, minus</text>
+  <text x="1085" y="390" text-anchor="middle" class="txt">VTI's, is scored</text>
+</svg>

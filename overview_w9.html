@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Week 9: Exam, Orchestration with Apache Airflow, and Experiment Tracking &#8212; Data Pipelines for Quantitative Research</title>
+    <title>Week 9: Exam, the Class Report, and the Explaining Markets Competition &#8212; Data Pipelines for Quantitative Research</title>
   
   
   
@@ -33,7 +33,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=6a344f13" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=6ba285db" />
   
   <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
@@ -47,12 +47,14 @@
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
     <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'overview_w9';</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Homework 0" href="HW0.html" />
-    <link rel="prev" title="WARNING: Notes subject to change after this week" href="subject_to_change_after_this_week.html" /> 
+    <link rel="next" title="The Class Report and ChartBook 0.6" href="Week9/class_report_and_chartbook_06.html" />
+    <link rel="prev" title="Study Guide: Week 8" href="Week8/study_guide.html" /> 
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>   
   </head>
@@ -284,8 +286,14 @@
 <li class="toctree-l2"><a class="reference internal" href="Week8/study_guide.html">Study Guide: Week 8</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="subject_to_change_after_this_week.html">WARNING: Notes subject to change after this week</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">Week 9: Exam, Orchestration with Apache Airflow, and Experiment Tracking</a></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Week 9: Exam, the Class Report, and the Explaining Markets Competition</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Week9/class_report_and_chartbook_06.html">The Class Report and ChartBook 0.6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Week9/explaining_markets.html">The Explaining Markets Competition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/_01_the_competition_ipynb.html">01. Explaining Markets: The Event, the Cutoff, and the Score</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/_02_point_in_time_features_ipynb.html">02. Point-in-Time Features and a Walk-Forward Backtest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/_03_tracking_and_updating_ipynb.html">03. Recording Experiments and Updating a Live Model</a></li>
+</ul>
+</details></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Homework 📝</span></p>
 <ul class="nav bd-sidenav">
@@ -509,7 +517,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Week 9: Exam, Orchestration with Apache Airflow, and Experiment Tracking</h1>
+    <h1>Week 9: Exam, the Class Report, and the Explaining Markets Competition</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -521,9 +529,7 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#announcements">Announcements</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">Objectives</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda-item-1-the-exam">Agenda Item 1: The Exam</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda-item-2-apache-airflow">Agenda Item 2: Apache Airflow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda-item-3-experiment-tracking-with-mlflow">Agenda Item 3: Experiment Tracking with MLflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda">Agenda</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-ahead-to-week-10">Looking ahead to Week 10</a></li>
 </ul>
             </nav>
@@ -535,104 +541,77 @@ document.write(`
                 
 <div id="searchbox"></div>
                 <article class="bd-article">
-                   <section class="tex2jax_ignore mathjax_ignore" id="week-9-exam-orchestration-with-apache-airflow-and-experiment-tracking">
-<h1>Week 9: Exam, Orchestration with Apache Airflow, and Experiment Tracking<a class="headerlink" href="#week-9-exam-orchestration-with-apache-airflow-and-experiment-tracking" title="Link to this heading">#</a></h1>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The Airflow chapter for this week is posted before class. Until then, this page
-is the agenda.</p>
+                   <section class="tex2jax_ignore mathjax_ignore" id="week-9-exam-the-class-report-and-the-explaining-markets-competition">
+<h1>Week 9: Exam, the Class Report, and the Explaining Markets Competition<a class="headerlink" href="#week-9-exam-the-class-report-and-the-explaining-markets-competition" title="Link to this heading">#</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Week9/class_report_and_chartbook_06.html">The Class Report and ChartBook 0.6</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Week9/explaining_markets.html">The Explaining Markets Competition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/_01_the_competition_ipynb.html">01. Explaining Markets: The Event, the Cutoff, and the Score</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/_02_point_in_time_features_ipynb.html">02. Point-in-Time Features and a Walk-Forward Backtest</a></li>
+<li class="toctree-l1"><a class="reference internal" href="notebooks/_03_tracking_and_updating_ipynb.html">03. Recording Experiments and Updating a Live Model</a></li>
+</ul>
 </div>
-<p>The <strong>exam</strong> takes the first 60 minutes. After it, two short topics close the
-quarter.</p>
-<p>The first is orchestration. <code class="docutils literal notranslate"><span class="pre">doit</span></code> orders the steps inside one project. An
-orchestrator such as <strong>Apache Airflow</strong> orders many projects: it runs each
-pipeline on a schedule or when the data it depends on lands, retries what
-fails, records every run, and can backfill a gap after an outage. The class
-report is the right thing to point it at, because it reads many upstream
-pipelines, and each publishes new snapshots on its own schedule.</p>
-<p>The second is experiment tracking with <strong>MLflow</strong>: recording which data, code,
-and settings produced a number, so that you can still answer that question
-months later.</p>
+<p>The <strong>exam</strong> takes the first 75 minutes, 9:30 to 10:45 am. After a break, we
+look at the finished class report and ChartBook 0.6, then close the course
+with the Explaining Markets competition, which uses most of what we built
+this quarter.</p>
 <section id="announcements">
 <h2>Announcements<a class="headerlink" href="#announcements" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>The exam is today, 9:30 to 10:30 am,</strong> the first 60 minutes of class: 30 questions. In person,
-closed-book, closed-notes, multiple choice, on a bubble sheet. It covers weeks 0
-through 8. Each question has four options, <strong>one or more may be correct</strong>, and a
-question earns its point only if every bubble is right. There is no partial
-credit. See <a class="reference internal" href="exam_prep.html"><span class="std std-doc">Exam Preparation</span></a>. Today’s Airflow and MLflow
-material comes after the exam and is not on it.</p></li>
+<li><p><strong>The exam is today, 9:30 to 10:45 am:</strong> 30 questions, in person,
+closed-book, closed-notes, multiple choice, on a bubble sheet. It covers
+weeks 0 through 8. Each question has four options, <strong>one or more may be
+correct</strong>, and a question earns its point only if every bubble is right.
+See <a class="reference internal" href="exam_prep.html"><span class="std std-doc">Exam Preparation</span></a>. Nothing after the exam is on it.</p></li>
 <li><p><strong>Final project presentations are next week,</strong> finals week, ending Friday,
 December 11. If your group has not booked yet, one person books a 30-minute
 slot at the same
 <a class="reference external" href="https://bookings.cloud.microsoft/bookwithme/user/256043fbc7aa4a39905fa3b2920bd8c5&#64;UCHICAGO.EDU/meetingtype/OF6E4r_zPkmqIADL4BDtUA2?bookingcode=19494481-e86a-4fec-8be6-5ae4223d55ce&amp;amp;anonymous&amp;amp;ismsaljsauthenabled&amp;amp;ep=mLinkFromTile">Microsoft Bookings</a>
-link you used for the consultation and shares it with the team. Email me the
-link to your repository at least 24 hours before the meeting; I run it by
-following your README. There are no slides and no demo. I question each
-member individually, like a mock interview, and those answers are graded.</p></li>
-<li><p><strong>This is the only exam.</strong> There is no separate final exam.</p></li>
+link you used for the consultation. Email me the link to your repository at
+least 24 hours before the meeting; I run it by following your README. There
+are no slides and no demo. I question each member individually, and those
+answers are graded.</p></li>
+<li><p><strong>This is the only exam,</strong> and there is no homework this week.</p></li>
+<li><p><strong>ChartBook 0.6.0 is out.</strong> Nothing in your repositories has to change;
+<a class="reference internal" href="Week9/class_report_and_chartbook_06.html"><span class="std std-doc">here is how to upgrade</span></a> if you
+want to.</p></li>
 </ul>
 </section>
 <section id="objectives">
 <h2>Objectives<a class="headerlink" href="#objectives" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p>Say what a workflow orchestrator does that a task runner and a CI service
-do not, and when reaching for one is justified.</p></li>
-<li><p>Read an Airflow DAG: tasks, dependencies, the schedule, and the data
-interval.</p></li>
-<li><p>Explain why a run for interval <em>t</em> may use only what was known at <em>t</em>, and
-how a scheduler enforces it.</p></li>
-<li><p>Explain what makes a task idempotent, and why retries and backfills depend
-on it.</p></li>
-<li><p>Say what experiment tracking records, and why a comparison of methods is
-only meaningful when the data is held fixed.</p></li>
+<li><p>Rebuild the class report from its pins, and say what ChartBook 0.6 changes
+about pinning.</p></li>
+<li><p>Test any input against a knowledge cutoff: would this number have existed,
+where the server can reach it, at the cutoff?</p></li>
+<li><p>Use the vocabulary of point-in-time data: publication lag, as-of join,
+look-ahead bias, servable feature, train-serve skew.</p></li>
+<li><p>Say why one quarter of the leaderboard cannot tell two good models apart.</p></li>
 </ul>
 </section>
-<section id="agenda-item-1-the-exam">
-<h2>Agenda Item 1: The Exam<a class="headerlink" href="#agenda-item-1-the-exam" title="Link to this heading">#</a></h2>
-<p>First 60 minutes, 30 questions. Bubble sheets and booklets are provided; bring a pencil. Room
-and start time are on Canvas.</p>
-</section>
-<section id="agenda-item-2-apache-airflow">
-<h2>Agenda Item 2: Apache Airflow<a class="headerlink" href="#agenda-item-2-apache-airflow" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p><strong>Why another scheduler.</strong> <code class="docutils literal notranslate"><span class="pre">doit</span></code> knows one project’s graph and runs it
-now. <code class="docutils literal notranslate"><span class="pre">cron</span></code> and GitHub Actions run a job on a clock or a push. None of them
-knows that project B’s input is project A’s output, and none keeps a run
-history across projects. An orchestrator adds that, plus retries and
-backfill, at the cost of a scheduler, a database, and a webserver to keep
-running.</p></li>
-<li><p><strong>The concepts.</strong> DAGs, tasks, and operators; the logical date versus the
-wall clock; the data interval; <code class="docutils literal notranslate"><span class="pre">catchup</span></code>, and what it means for a scheduler
-to decide it owes you fourteen runs.</p></li>
-<li><p><strong>Data-aware scheduling.</strong> A DAG can run when its inputs land rather than
-at a time. The class report is one consumer of many producers: it should
-rebuild when its upstreams have all published.</p></li>
-<li><p><strong>A demo</strong> on the class report’s pipelines: a task that fails, a task that
-never ran because its upstream failed, a retry, and a backfill.</p></li>
-<li><p><strong>Point-in-time discipline.</strong>
-<a class="reference external" href="https://academic.oup.com/rfs/article/37/11/3490/7749383">Goyal, Welch, and Zafirov (2024)</a>
-ask whether any of 46 predictors beats the historical mean of the equity
-premium out of sample. A forecast made at date <em>t</em> may use only what was
-known at <em>t</em>. Doing that by hand is error-prone; a scheduler with correct
-data intervals makes it structural.</p></li>
-</ul>
-</section>
-<section id="agenda-item-3-experiment-tracking-with-mlflow">
-<h2>Agenda Item 3: Experiment Tracking with MLflow<a class="headerlink" href="#agenda-item-3-experiment-tracking-with-mlflow" title="Link to this heading">#</a></h2>
-<ul class="simple">
-<li><p>The problem: a notebook that reports 0.043 and a directory of seventeen
-slightly different scripts is not a result. What you need recorded is the
-parameters, the data version, the code version, the metric, and the
-artifact.</p></li>
-<li><p>MLflow’s pieces: runs, experiments, parameters, metrics, and artifacts, and
-logging from inside a <code class="docutils literal notranslate"><span class="pre">doit</span></code> task, so tracking is part of the pipeline.</p></li>
-<li><p>The benchmark of
-<a class="reference external" href="https://www.financialresearch.gov/working-papers/2026/08/25/time-series-forecasting-methods-financial-markets/">Bejarano et al. (2026)</a>
-holds the <a class="reference internal" href="Week3/ftsfr.html"><span class="std std-doc">FTSFR</span></a> data fixed and varies only the method.
-That design is an experiment-tracking problem by construction, and it is
-why the class report’s pins matter.</p></li>
-</ul>
+<section id="agenda">
+<h2>Agenda<a class="headerlink" href="#agenda" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>The exam,</strong> 9:30 to 10:45. Break until 11:00.</p></li>
+<li><p><strong>The class report, finished, and ChartBook 0.6</strong>
+(<a class="reference internal" href="Week9/class_report_and_chartbook_06.html"><span class="std std-doc">The Class Report and ChartBook 0.6</span></a>).
+We open the report together. Then what ChartBook 0.6 changes: pins a
+rebuild can meet, the list of every upstream you are missing, the new
+catalog, and how to upgrade.</p></li>
+<li><p><strong>The Explaining Markets competition</strong>
+(<a class="reference internal" href="Week9/explaining_markets.html"><span class="std std-doc">The Explaining Markets Competition</span></a>).
+One event from webhook to score, the knowledge cutoff, and the vocabulary.</p></li>
+<li><p><strong>Building an entry</strong>
+(<a class="reference internal" href="notebooks/_01_the_competition_ipynb.html"><span class="std std-doc">Guide 01</span></a>,
+<a class="reference internal" href="notebooks/_02_point_in_time_features_ipynb.html"><span class="std std-doc">Guide 02</span></a>).
+The event table back to 2014, point-in-time features, and a walk-forward
+backtest over 43 quarters.</p></li>
+<li><p><strong>Updating and serving</strong>
+(<a class="reference internal" href="notebooks/_03_tracking_and_updating_ipynb.html"><span class="std std-doc">Guide 03</span></a>).
+How noisy a leaderboard is, how often to refit, and the server on Modal. The rest is yours to read.</p></li>
+<li><p><strong>Next quarter, and the final presentations.</strong></p></li>
+</ol>
 </section>
 <section id="looking-ahead-to-week-10">
 <h2>Looking ahead to Week 10<a class="headerlink" href="#looking-ahead-to-week-10" title="Link to this heading">#</a></h2>
@@ -659,20 +638,20 @@ choices, and the extension. Those answers are graded. See the
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="subject_to_change_after_this_week.html"
+       href="Week8/study_guide.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">WARNING: Notes subject to change after this week</p>
+        <p class="prev-next-title">Study Guide: Week 8</p>
       </div>
     </a>
     <a class="right-next"
-       href="HW0.html"
+       href="Week9/class_report_and_chartbook_06.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Homework 0</p>
+        <p class="prev-next-title">The Class Report and ChartBook 0.6</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -694,9 +673,7 @@ choices, and the extension. Those answers are graded. See the
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#announcements">Announcements</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#objectives">Objectives</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda-item-1-the-exam">Agenda Item 1: The Exam</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda-item-2-apache-airflow">Agenda Item 2: Apache Airflow</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda-item-3-experiment-tracking-with-mlflow">Agenda Item 3: Experiment Tracking with MLflow</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#agenda">Agenda</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#looking-ahead-to-week-10">Looking ahead to Week 10</a></li>
 </ul>
   </nav></div>

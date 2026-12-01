@@ -409,7 +409,7 @@ six slots and hands the six lines out:
 module load parallel
 
 parallel -j "${SLURM_NTASKS}" --colsep ' ' \
-    --joblog trace-parallel_joblog.txt --resume \
+    --joblog trace-parallel_joblog.txt --resume-failed \
     srun --exclusive -N1 -n1 bash slurm/clean-one-month.sh {1} {2} {3} \
     :::: slurm/tasks.txt
 ```

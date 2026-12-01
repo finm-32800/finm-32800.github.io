@@ -23,6 +23,16 @@ img.pip-logo {
     height: 120px;
 }
 
+/* Wide wordmarks (WRDS, Modal, MLflow, Optiver) on a line of their own,
+   above the prose or table they belong to. Floated, a wide logo squeezes a
+   table beside it. */
+img.wordmark-logo {
+    display: block;
+    height: 36px;
+    width: auto;
+    margin: 0.75rem 0 1rem 0;
+}
+
 /* Small logos shown inline with text (e.g. uv, pixi). */
 img.inline-logo {
     height: 40px;

@@ -28,7 +28,7 @@ Questions test three things in roughly equal measure:
 ## The Exam
 
 The exam is held in class in **week 9**, on Tuesday, December 1, at the start
-of class. It has **30 questions** and you have **60 minutes**. It covers the
+of class. It has **30 questions** and you have **75 minutes** (9:30 to 10:45 am). It covers the
 material through week 8: all lecture notes, in-class discussions, the
 notebooks linked from the weekly chapters, and Homework 1 through 5. That
 includes remote machines and SLURM (week 7) and port forwarding, GNU
